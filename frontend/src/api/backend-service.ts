@@ -1,6 +1,6 @@
 import { request } from './client'
 import { moduleMeta } from '@/data/modules'
-import type { ActionResult, EntryRow, OverviewResult, PageResult } from '@/data/types'
+import type { ActionResult, EntryRow, OverviewResult, PageResult, SampleRow } from '@/data/types'
 
 export { moduleMeta }
 
@@ -38,11 +38,23 @@ export async function runAction(
   key: string,
   id: number,
   action: string,
+  remark?: string,
 ): Promise<ActionResult> {
   const response = await request(`/api/${key}/${id}/actions`, {
     method: 'POST',
-    body: JSON.stringify({ action }),
+    body: JSON.stringify(remark ? { action, remark } : { action }),
   })
+  return await response.json()
+}
+
+export async function listAcceptanceSamples(
+  query: Record<string, string>,
+): Promise<{ items: SampleRow[]; total: number }> {
+  const params = new URLSearchParams(
+    Object.fromEntries(Object.entries(query).filter(([, value]) => value.trim())),
+  )
+  const response = await request(`/api/acceptance/samples?${params}`)
+  if (!response.ok) throw new Error('功率采样检索失败')
   return await response.json()
 }
 

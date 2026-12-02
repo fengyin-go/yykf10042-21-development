@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from app.services.base import BaseModuleService
+from app.services.acceptance import AcceptanceService
 from app.services.beacon import BeaconService
 from app.services.waterway import WaterwayService
 from app.services.route import RouteService
@@ -24,6 +25,7 @@ from app.services.panel import PanelService
 from app.services.commcheck import CommcheckService
 
 SERVICES: dict[str, BaseModuleService] = {
+    "acceptance": AcceptanceService(),
     "beacon": BeaconService(),
     "waterway": WaterwayService(),
     "route": RouteService(),

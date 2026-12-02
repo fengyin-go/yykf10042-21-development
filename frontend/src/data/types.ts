@@ -17,8 +17,24 @@ export type ModuleMeta = {
   statuses: string[]
   actions: string[]
   actionTargets: Record<string, string>
+  /** 动作执行前需要补一句说明（作为 remark 上报）时的提示语。 */
+  actionPrompts?: Record<string, string>
   hold?: { action: string; source: string; match_field: string; source_status: string; message: string } | null
   metrics: string[]
+}
+
+/** 面板验收按装机范围检索到的功率采样。 */
+export type SampleRow = {
+  登记编号: string
+  航标编号: string
+  板体编号: string
+  装机期: string
+  太阳能板功率: string
+  测试时刻: string
+  天气: string
+  status: string
+  可用于验收: boolean
+  占用引用单: string
 }
 
 export type PageResult = {
